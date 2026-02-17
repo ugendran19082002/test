@@ -66,7 +66,7 @@ def detect_gap(df_daily, df_1h):
 
 def is_market_session_active():
     """Checks time windows, entry cutoff, and session close."""
-    now = datetime.now()
+    now = Config.get_current_time()
     now_str = now.strftime("%H:%M")
     
     print(f"\n🔍 [TIME FILTER] Current time: {now_str}")
@@ -92,7 +92,7 @@ def is_market_session_active():
 
 def should_force_exit():
     """Checks if open positions should be force-exited before market close."""
-    now = datetime.now().strftime("%H:%M")
+    now = Config.get_current_time().strftime("%H:%M")
     return now > Config.FORCE_EXIT_TIME
 
 
@@ -252,13 +252,15 @@ def main():
 
             # Fetch Data
             print("\n📡 [FETCHING DATA]")
-            today = datetime.now().strftime("%Y-%m-%d")
-            yesterday = (datetime.now() - timedelta(days=2)).strftime("%Y-%m-%d")
+            today = Config.get_current_time().strftime("%Y-%m-%d")
+            # CRITICAL FIX: Fetch more days to ensure enough data for indicators and PDH/PDL
+            # 10 days back ensures ~70 1H candles (enough for EMA50) and valid daily data history
+            from_date = (Config.get_current_time() - timedelta(days=10)).strftime("%Y-%m-%d")
             
-            df_1h = get_historical_data_v3(Config.INSTRUMENT_KEY, "hours", "1", today, yesterday, access_token)
+            df_1h = get_historical_data_v3(Config.INSTRUMENT_KEY, "hours", "1", today, from_date, access_token)
             df_15m = get_intraday_data_v3(Config.INSTRUMENT_KEY, "minutes", "15", access_token)
             df_5m = get_intraday_data_v3(Config.INSTRUMENT_KEY, "minutes", "5", access_token)
-            df_daily = get_historical_data_v3(Config.INSTRUMENT_KEY, "days", "1", today, yesterday, access_token)
+            df_daily = get_historical_data_v3(Config.INSTRUMENT_KEY, "days", "1", today, from_date, access_token)
             print(f"df_1h: {df_1h}")
             print(f"df_15m: {df_15m}")
             print(f"df_5m: {df_5m}")

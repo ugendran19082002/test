@@ -5,14 +5,14 @@ class RiskManager:
     def __init__(self):
         self.trades_today = 0
         self.consecutive_losses = 0
-        self.last_trade_date = datetime.now().date()
+        self.last_trade_date = Config.get_current_time().date()
         self.cooldown_remaining = 0
         self.last_signal_direction = None
         self.is_trade_active = False
         print("🔧 [RiskManager] Initialized")
         
     def reset_if_new_day(self):
-        current_date = datetime.now().date()
+        current_date = Config.get_current_time().date()
         if current_date > self.last_trade_date:
             self.trades_today = 0
             self.consecutive_losses = 0

@@ -4,7 +4,17 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+from datetime import datetime, timedelta, timezone
+
 class Config:
+    # Global Timezone: Asia/Kolkata (IST)
+    IST = timezone(timedelta(hours=5, minutes=30))
+    
+    @staticmethod
+    def get_current_time():
+        """Returns current time in IST."""
+        return datetime.now(Config.IST)
+
     CLIENT_ID = os.getenv("UPSTOX_CLIENT_ID")
     CLIENT_SECRET = os.getenv("UPSTOX_CLIENT_SECRET")
     REDIRECT_URI = os.getenv("UPSTOX_REDIRECT_URI")

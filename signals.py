@@ -86,11 +86,18 @@ def check_15m_breakout_confirmed(df_15m, pdh, pdl, trend_bias):
     buffer = last_row['atr'] * Config.BREAKOUT_BUFFER_ATR_MULT
     print(f"    ATR: {last_row['atr']:.2f}, Buffer: {buffer:.2f}")
     
-    # Volume expansion (simplified - removed prev comparison)
-    volume_expansion = last_row['volume'] >= (last_row['vol_avg_20'] * 1.5)
-    vol_ratio = last_row['volume'] / last_row['vol_avg_20'] if last_row['vol_avg_20'] > 0 else 0
-    print(f"    Volume: {last_row['volume']:.0f}, Avg: {last_row['vol_avg_20']:.0f}, Ratio: {vol_ratio:.2f}")
-    print(f"    Volume Expansion: {volume_expansion}")
+    # Volume expansion logic
+    if "INDEX" in Config.INSTRUMENT_KEY:
+        # SENSEX/Index has no volume or 0 volume
+        print(f"    ⚠️ Index detected - Bypassing volume check")
+        volume_expansion = True
+        vol_ratio = 0.0
+    else:
+        # Existing logic for equities
+        volume_expansion = last_row['volume'] >= (last_row['vol_avg_20'] * 1.5)
+        vol_ratio = last_row['volume'] / last_row['vol_avg_20'] if last_row['vol_avg_20'] > 0 else 0
+        print(f"    Volume: {last_row['volume']:.0f}, Avg: {last_row['vol_avg_20']:.0f}, Ratio: {vol_ratio:.2f}")
+        print(f"    Volume Expansion: {volume_expansion}")
     
     # Volatility expansion
     range_avg = calculate_range_avg(df_15m, 3).iloc[-2]
@@ -335,6 +342,6 @@ def calculate_diagnostics_signal(entry, breakout_low, breakout_high, direction, 
         "breakout_strength": breakout_stats.get("breakout_strength", 0),
         "volume_ratio": breakout_stats.get("volume_ratio", 0),
         "oi_change": oi_change,
-        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "timestamp": Config.get_current_time().strftime("%Y-%m-%d %H:%M:%S"),
         "reason": "TREND+BREAK+VOL+OI+PULLBACK"
     }

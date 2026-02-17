@@ -75,13 +75,37 @@ def add_indicators(df):
     
     return df
 
+from config import Config
+from datetime import datetime
+
 def get_pdh_pdl(df_daily):
     """Gets Previous Day High and Previous Day Low."""
     if df_daily is None or len(df_daily) < 2:
+        # If only 1 candle exists, and it's not today, we can theoretically use it as PDH/PDL
+        # But for safety, we usually want at least history.
+        # User requested: if today not present, use iloc[-1]
+        
+        if df_daily is not None and len(df_daily) == 1:
+            last_candle = df_daily.iloc[-1]
+            last_date = pd.to_datetime(last_candle['timestamp']).date()
+            today_date = Config.get_current_time().date()
+            
+            if last_date < today_date:
+                return last_candle['high'], last_candle['low']
+                
         return None, None
     
-    # Assuming df_daily is sorted by time ascending, last row is current day (if open)
-    # or last closed day. Previous row is the 'Previous Day'.
-    prev_day = df_daily.iloc[-2]
+    # Check if last candle is Today
+    last_candle = df_daily.iloc[-1]
+    last_date = pd.to_datetime(last_candle['timestamp']).date()
+    today_date = Config.get_current_time().date()
+    
+    if last_date == today_date:
+        # Today is present, so Previous Day is iloc[-2]
+        prev_day = df_daily.iloc[-2]
+    else:
+        # Today is NOT present, so Previous Day is iloc[-1]
+        prev_day = df_daily.iloc[-1]
+        
     return prev_day['high'], prev_day['low']
 

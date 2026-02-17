@@ -32,7 +32,7 @@ class PullbackStateMachine:
         print(f"  🔔 [PullbackStateMachine] Breakout detected: {direction} @ {breakout_candle['close']:.2f}")
         self.state = "WAITING_FOR_PULLBACK"
         self.breakout_candle = breakout_candle.to_dict()
-        self.breakout_timestamp = datetime.now()
+        self.breakout_timestamp = Config.get_current_time()
         self.candles_since_breakout = 0
         self.direction = direction
         print(f"    State: IDLE → WAITING_FOR_PULLBACK")
