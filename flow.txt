@@ -1,0 +1,23 @@
+START
+   ↓
+Get Access Token
+   ↓
+Fetch Historical Data (1H, 15m, 5m)
+   ↓
+Convert to DataFrame
+   ↓
+Calculate Indicators (EMA, S/R, Volume Avg)
+   ↓
+Detect Trend (1H)
+   ↓
+Check Structure Break (15m)
+   ↓
+Entry Trigger (5m)
+   ↓
+Place Order
+   ↓
+Monitor SL / Target
+   ↓
+Exit
+   ↓
+Repeat Loop
