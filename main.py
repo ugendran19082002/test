@@ -1,5 +1,6 @@
 # File: main.py
 from config import Config
+from auth import auto_login_and_get_token
 from data import get_intraday_data
 from logger_config import system_logger
 
@@ -7,7 +8,7 @@ from logger_config import system_logger
 def run():
 
     
-    access_token = Config.ACCESS_TOKEN
+    access_token = auto_login_and_get_token()
 
     df_1h = get_intraday_data(Config.INSTRUMENT_KEY, "hours", "1", access_token)
     df_15m = get_intraday_data(Config.INSTRUMENT_KEY, "minutes", "15", access_token)

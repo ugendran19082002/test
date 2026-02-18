@@ -36,15 +36,18 @@ class Config:
     # ==========================================================
     # API ENDPOINTS
     # ==========================================================
+    AUTH_URL = "https://api.upstox.com/v2/login/authorization/dialog"
+    TOKEN_URL = "https://api.upstox.com/v2/login/authorization/token"
+    INDIE_TOKEN_REQUEST_URL = "https://api.upstox.com/v3/login/auth/token/request"
+    LOGOUT_URL = "https://api.upstox.com/v2/logout"
     DATA_V3_URL = "https://api.upstox.com/v3/historical-candle"
-
     # ==========================================================
     # INSTRUMENT CONFIG
     # ==========================================================
-    INSTRUMENT_KEY = "BSE_FO|878125|-02-2026"
-    # INSTRUMENT_KEY = "BSE_INDEX|SENSEX"
+    # INSTRUMENT_KEY = "BSE_FO|878125|26-02-2026"
+    INSTRUMENT_KEY = "BSE_INDEX|SENSEX"
     # FUTURE_INSTRUMENT_KEY = "BSE_FO%7CSENSEX26FEB"
-    INSTRUMENT_KEY = "MCX_FO|467013"
+    # INSTRUMENT_KEY = "MCX_FO|467013"
 
     # ==========================================================
     # MARKET TIMINGS
